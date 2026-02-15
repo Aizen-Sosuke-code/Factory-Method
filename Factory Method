@@ -1,1 +1,141 @@
+using System;
+
+namespace FactoryMethodExample
+{
+    // -----------------------------
+    // 1. Интерфейс Document
+    // -----------------------------
+    public interface IDocument
+    {
+        void Open();
+    }
+
+    // -----------------------------
+    // 2. Конкретные документы
+    // -----------------------------
+    public class Report : IDocument
+    {
+        public void Open()
+        {
+            Console.WriteLine("Отчет открыт.");
+        }
+    }
+
+    public class Resume : IDocument
+    {
+        public void Open()
+        {
+            Console.WriteLine("Резюме открыто.");
+        }
+    }
+
+    public class Letter : IDocument
+    {
+        public void Open()
+        {
+            Console.WriteLine("Письмо открыто.");
+        }
+    }
+
+    // Новый тип документа
+    public class Invoice : IDocument
+    {
+        public void Open()
+        {
+            Console.WriteLine("Счет (Invoice) открыт.");
+        }
+    }
+
+    // -----------------------------
+    // 3. Абстрактный создатель
+    // -----------------------------
+    public abstract class DocumentCreator
+    {
+        public abstract IDocument CreateDocument();
+
+        public void OpenDocument()
+        {
+            IDocument document = CreateDocument();
+            document.Open();
+        }
+    }
+
+    // -----------------------------
+    // 4. Конкретные фабрики
+    // -----------------------------
+    public class ReportCreator : DocumentCreator
+    {
+        public override IDocument CreateDocument()
+        {
+            return new Report();
+        }
+    }
+
+    public class ResumeCreator : DocumentCreator
+    {
+        public override IDocument CreateDocument()
+        {
+            return new Resume();
+        }
+    }
+
+    public class LetterCreator : DocumentCreator
+    {
+        public override IDocument CreateDocument()
+        {
+            return new Letter();
+        }
+    }
+
+    public class InvoiceCreator : DocumentCreator
+    {
+        public override IDocument CreateDocument()
+        {
+            return new Invoice();
+        }
+    }
+
+    // -----------------------------
+    // 5. Главная программа
+    // -----------------------------
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Выберите тип документа:");
+            Console.WriteLine("1 - Report");
+            Console.WriteLine("2 - Resume");
+            Console.WriteLine("3 - Letter");
+            Console.WriteLine("4 - Invoice");
+
+            Console.Write("Введите номер: ");
+            string choice = Console.ReadLine();
+
+            DocumentCreator creator = null;
+
+            switch (choice)
+            {
+                case "1":
+                    creator = new ReportCreator();
+                    break;
+                case "2":
+                    creator = new ResumeCreator();
+                    break;
+                case "3":
+                    creator = new LetterCreator();
+                    break;
+                case "4":
+                    creator = new InvoiceCreator();
+                    break;
+                default:
+                    Console.WriteLine("Неверный выбор!");
+                    return;
+            }
+
+            creator.OpenDocument();
+
+            Console.ReadKey();
+        }
+    }
+}
 
